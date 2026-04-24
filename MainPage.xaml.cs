@@ -1,24 +1,38 @@
-﻿namespace Final_PlantIdApp
+﻿using Final_PlantIdApp.Classes;
+
+namespace Final_PlantIdApp
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
+        GeminiClient geminiClient;
+        String selectedImageUrl = string.Empty;
 
         public MainPage()
         {
             InitializeComponent();
+            geminiClient = new GeminiClient();
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+        // Event funcctions
+        private async void OnIdentifyClicked(object? sender, EventArgs e)
         {
-            count++;
+            await geminiClient.AsyncOnSend("C:\\Users\\DSU Student\\Desktop\\Final-PlantIdApp\\Resources\\Images\\unknown_flower.jpg");
+            Console.WriteLine(geminiClient.Response);
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
+            foreach (PlantResult res in geminiClient.ListResponse)
+            {
+                Console.WriteLine(res.ToString());
+            }
+        }
+        private async void OnSelectImage()
+        {
+            FileResult photo = await MediaPicker.Default.PickPhotoAsync();
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            // Null check for error handling
+            if (photo != null) {
+                var stream = await photo.OpenReadAsync();
+                ImageSource source = ImageSource.FromStream(() => stream);
+            }
         }
     }
 }
