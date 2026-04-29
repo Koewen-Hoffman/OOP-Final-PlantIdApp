@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Final_PlantIdApp.Views.IdentificationCard"
+             x:Name="this">
+    <VerticalStackLayout>
+        <Border
+            Stroke="#ffffff"
+            StrokeThickness="2"
+            Padding="16"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20" />
+            </Border.StrokeShape>
+
+            <HorizontalStackLayout>
+                <VerticalStackLayout>
+                    <Label
+                        x:Name="PlantName"
+                        Text="{Binding PlantData.CommonName, Source={x:Reference this}}"
+                        Style="{StaticResource SubHeadline}"/>
+                    <Label
+                        x:Name="ScientificName"
+                        Text="{Binding PlantData.ScientificName, Source={x:Reference this}}"/>
+                </VerticalStackLayout>
+
+                <Rectangle
+                    HeightRequest="1"
+                    WidthRequest="200"/>
+
+                <StackLayout>
+                    <ProgressBar
+                        x:Name="ConfidenceLevel"
+                        Progress="{Binding PlantData.ConfidencePercent, Converter={StaticResource IntToDoubleConverter}}"/>
+                    <Label
+                        x:Name="ConfidenceText"
+                        Text="{Binding PlantData.ConfidenceLevel, StringFormat='{0}%'}"/>
+                    <Label
+                        x:Name="ShortDescription"
+                        Text="{Binding PlantData.ShortDescription, Source={x:Reference this}}"/>
+                </StackLayout>
+
+            </HorizontalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentView>

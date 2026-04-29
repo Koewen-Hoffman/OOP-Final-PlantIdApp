@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:Final_PlantIdApp.Views"
              x:Class="Final_PlantIdApp.MainPage">
 
     <ScrollView>
@@ -9,6 +10,7 @@
             Spacing="25">
             
             <Image
+                x:Name="ImageSelected"
                 Source="dotnet_bot.png"
                 HeightRequest="185"
                 Aspect="AspectFit"
@@ -20,6 +22,12 @@
                 SemanticProperties.HeadingLevel="Level1"
                 VerticalOptions="Start"
                 HorizontalOptions="Start"/>
+
+            <VerticalStackLayout
+                x:Name="IdentificationsList"
+                VerticalOptions="Start"
+                HorizontalOptions="Center">
+            </VerticalStackLayout>
 
             <Button
                 x:Name="SelectImage"
