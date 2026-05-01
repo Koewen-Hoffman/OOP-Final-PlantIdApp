@@ -1,4 +1,4 @@
-using Final_PlantIdApp.Classes;
+using Final_PlantIdApp.Classes.Id;
 
 namespace Final_PlantIdApp.Views;
 
@@ -7,14 +7,14 @@ public partial class IdentificationCard : ContentView
     // Needed for the public property to set each individual card
     public static readonly BindableProperty PlantDataProperty = BindableProperty.Create(
         nameof(PlantData),
-        typeof(PlantResult),
+        typeof(BaseResult),
         typeof(IdentificationCard),
-        default(PlantResult));
+        default(BaseResult));
 
     // Property used for the plant Result object
-    public PlantResult PlantData
+    public BaseResult PlantData
 	{
-		get => (PlantResult)GetValue(PlantDataProperty);
+		get => (BaseResult)GetValue(PlantDataProperty);
 		set => SetValue(PlantDataProperty, value);
 	}
 

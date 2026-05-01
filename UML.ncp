@@ -1,0 +1,272 @@
+<Project>
+  <Name>PlantID</Name>
+  <ProjectItem type="NClass.DiagramEditor.ClassDiagram.ClassDiagram" assembly="NClass.DiagramEditor, Version=2.8.0.2, Culture=neutral, PublicKeyToken=null">
+    <Name>Flow</Name>
+    <Language>CSharp</Language>
+    <Entities>
+      <Entity type="Class">
+        <Name>GeminiClient</Name>
+        <Access>Public</Access>
+        <Location left="313" top="330" />
+        <Size width="265" height="247" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">private readonly Client _geminiClient</Member>
+        <Member type="Field">private GenerationConfig _generationConfig</Member>
+        <Member type="Field">Dictionary&lt;string, string&gt; _prompts = []</Member>
+        <Member type="Property">public string Response { get; private set; }</Member>
+        <Member type="Property">public bool IsBusy { get; set; }</Member>
+        <Member type="Property">List&lt;DetailedResult&gt; ListResponse { get; set; }</Member>
+        <Member type="Property">public bool DetailedPrompt { get; set; }</Member>
+        <Member type="Constructor">public GeminiClient()</Member>
+        <Member type="Method">public void Dispose()</Member>
+        <Member type="Method">public Task AsyncOnSendImage()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>ImageProcessor</Name>
+        <Access>Public</Access>
+        <Location left="313" top="693" />
+        <Size width="319" height="115" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public static byte[] ImageToBytes(String imagePath)</Member>
+        <Member type="Method">public static Task&lt;byte[]&gt; FromSourceToBytes(ImageSource source)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Interface">
+        <Name>GeminiInterface</Name>
+        <Access>Public</Access>
+        <Location left="313" top="595" />
+        <Size width="265" height="78" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">Task AsyncOnSendImage(string imagePath)</Member>
+      </Entity>
+      <Entity type="Class">
+        <Name>BaseResult</Name>
+        <Access>Public</Access>
+        <Location left="677" top="427" />
+        <Size width="214" height="128" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">private int _confidencePercent</Member>
+        <Member type="Property">public int ConfidencePercent { get; set; }</Member>
+        <Member type="Property">public string ShortDescription { get; set; }</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>DetailedResult</Name>
+        <Access>Public</Access>
+        <Location left="677" top="569" />
+        <Size width="214" height="145" />
+        <Collapsed>False</Collapsed>
+        <Member type="Property">public bool HouseholdSafe { get; set; }</Member>
+        <Member type="Property">public bool Poisonous { get; set; }</Member>
+        <Member type="Property">public bool IsAWeed { get; set; }</Member>
+        <Member type="Property">public bool IsInvasive { get; set; }</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>BaseIdentification</Name>
+        <Access>Public</Access>
+        <Location left="677" top="301" />
+        <Size width="214" height="111" />
+        <Collapsed>False</Collapsed>
+        <Member type="Property">public string CommonName { get; set; }</Member>
+        <Member type="Property">public string ScientificName { get; set; }</Member>
+        <Modifier>Abstract</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>IdentificationCard</Name>
+        <Access>Public</Access>
+        <Location left="677" top="730" />
+        <Size width="319" height="129" />
+        <Collapsed>False</Collapsed>
+        <Member type="Property">public BindableProperty PlantData { get; set; }</Member>
+        <Member type="Property">public BaseResult PlantData { get; set; }</Member>
+        <Member type="Constructor">public IdentificationCard()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>DetailedIdentificationCard</Name>
+        <Access>Public</Access>
+        <Location left="677" top="880" />
+        <Size width="319" height="132" />
+        <Collapsed>False</Collapsed>
+        <Member type="Property">public static BindableProperty PlantDataProperty { get; set; }</Member>
+        <Member type="Property">public DetailedResult PlantData { get; set; }</Member>
+        <Member type="Constructor">public DetailedIdentificationCard()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>MainPage</Name>
+        <Access>Public</Access>
+        <Location left="255" top="94" />
+        <Size width="400" height="196" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">GeminiClient geminiClient</Member>
+        <Member type="Field">private string? _selectedImagePath</Member>
+        <Member type="Field">private bool _detailedResults = false</Member>
+        <Member type="Constructor">public MainPage()</Member>
+        <Member type="Method">private void OnIdentifyClicked(object? sender, EventArgs e)</Member>
+        <Member type="Method">private void OnSelectImage(object? sender, EventArgs e)</Member>
+        <Member type="Method">private void OnDetailedSwitch(object? sender, CheckedChangedEventArgs e)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+    </Entities>
+    <Containers />
+    <Relationships>
+      <Relationship type="Association" first="4" second="0">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>652</X>
+          <Y>635</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>0..*</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Association" first="3" second="0">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>652</X>
+          <Y>514</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>0..*</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Association" first="1" second="0">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>606</X>
+          <Y>667</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>606</X>
+          <Y>555</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Generalization" first="5" second="3">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>916</X>
+          <Y>363</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>916</X>
+          <Y>438</Y>
+        </BendPoint>
+      </Relationship>
+      <Relationship type="Association" first="2" second="0">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>285</X>
+          <Y>614</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>285</X>
+          <Y>433</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="4" second="7">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>648</X>
+          <Y>685</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>648</X>
+          <Y>894</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="3" second="6">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>932</X>
+          <Y>467</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>932</X>
+          <Y>704</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="0" second="8">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>615</X>
+          <Y>397</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>615</X>
+          <Y>328</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="6" second="8">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>952</X>
+          <Y>664</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>700</X>
+          <Y>285</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="7" second="8">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>1028</X>
+          <Y>898</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>737</X>
+          <Y>258</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="3" second="4">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>916</X>
+          <Y>515</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Composition</AssociationType>
+      </Relationship>
+    </Relationships>
+  </ProjectItem>
+</Project>

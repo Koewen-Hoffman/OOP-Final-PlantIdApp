@@ -72,6 +72,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <MauiXaml Update="Views\DetailedIdentificationCard.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\IdentificationCard.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

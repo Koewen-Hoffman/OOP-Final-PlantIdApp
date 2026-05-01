@@ -6,6 +6,6 @@ namespace Final_PlantIdApp.Classes
 {
     interface GeminiInterface
     {
-        public Task AsyncOnSend(String imagePath);
+        public Task AsyncOnSendImage(String imagePath);
     }
 }

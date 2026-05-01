@@ -7,7 +7,6 @@
     Title="Final_PlantIdApp">
 
     <ShellContent
-        Title="Home"
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 

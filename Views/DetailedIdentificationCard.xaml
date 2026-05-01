@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Final_PlantIdApp.Views.DetailedIdentificationCard"
+    x:Name="this">
+
+    <Border
+        StrokeShape="RoundRectangle 15"
+        StrokeThickness="0"
+        BackgroundColor="{AppThemeBinding Light=White, Dark=#1e1e1e}"
+        Margin="0,5"
+        Padding="20">
+
+        <Border.Shadow>
+            <Shadow
+                Offset="0,2"
+                Radius="5"
+                Opacity="0.1"
+                Brush="Black"/>
+        </Border.Shadow>
+
+        <Grid
+            ColumnDefinitions="*, Auto"
+            RowDefinitions="Auto, Auto, Auto">
+
+            <!--Names of the plant-->
+            <VerticalStackLayout
+                Grid.Column="0"
+                Grid.Row="0"
+                Spacing="2">
+                <Label
+                    Text="{Binding PlantData.CommonName, Source={x:Reference this}}"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource Primary}"/>
+
+                <Label
+                    Text="{Binding PlantData.ScientificName, Source={x:Reference this}}"
+                    FontSize="14"
+                    FontAttributes="Italic"
+                    Opacity="0.8"/>
+
+            </VerticalStackLayout>
+
+            <!--Confidence levels-->
+            <VerticalStackLayout
+                Grid.Column="1"
+                Grid.Row="0"
+                HorizontalOptions="End"
+                VerticalOptions="Center">
+
+                <Label
+                    Text="{Binding PlantData.ConfidencePercent, Source={x:Reference this}, StringFormat='{0}%'}"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource Primary}"/>
+
+                <ProgressBar
+                    Progress="{Binding PlantData.ConfidencePercent, Source={x:Reference this}, Converter={StaticResource IntToDoubleConverter}}"
+                    WidthRequest="80"
+                    ProgressColor="{StaticResource Primary}"/>
+
+            </VerticalStackLayout>
+
+            <!--Description-->
+            <Label
+                Grid.Row="1"
+                Grid.ColumnSpan="2"
+                Text="{Binding PlantData.ShortDescription, Source={x:Reference this}}"
+                Margin="0,15,0,0"
+                LineBreakMode="WordWrap"
+                FontSize="14"/>
+
+            <!--Information-->
+            <VerticalStackLayout
+                Grid.Row="2"
+                Grid.ColumnSpan="2">
+                <HorizontalStackLayout>
+                <Label
+                    Text="Is this plant a Weed?"
+                    Margin="0,0,12,0"
+                    LineBreakMode="WordWrap"
+                    FontSize="14"/>
+                <Label
+                    Text="{Binding PlantData.IsAWeed, Source={x:Reference this}}"
+                    LineBreakMode="WordWrap"
+                    FontSize="14"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Label
+                    Text="Is this plant invasive?"
+                    Margin="0,0,12,0"
+                    LineBreakMode="WordWrap"
+                    FontSize="14"/>
+                <Label
+                    Text="{Binding PlantData.IsInvasive, Source={x:Reference this}}"
+                    LineBreakMode="WordWrap"
+                    FontSize="14"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Label
+                    Text="Is this plant poisonous?"
+                    Margin="0,0,12,0"
+                    LineBreakMode="WordWrap"
+                    FontSize="14"/>
+                <Label
+                    Text="{Binding PlantData.Poisonous, Source={x:Reference this}}"
+                    LineBreakMode="WordWrap"
+                    FontSize="14"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Label
+                    Text="Is this plant a household safe?"
+                    Margin="0,0,12,0"
+                    LineBreakMode="WordWrap"
+                    FontSize="14"/>
+                <Label
+                    Text="{Binding PlantData.HouseholdSafe, Source={x:Reference this}}"
+                    LineBreakMode="WordWrap"
+                    FontSize="14"/>
+            </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+
+        </Grid>
+
+    </Border>
+
+</ContentView>

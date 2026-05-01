@@ -1,46 +1,134 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:views="clr-namespace:Final_PlantIdApp.Views"
-             x:Class="Final_PlantIdApp.MainPage">
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Final_PlantIdApp.Views"
+    x:Class="Final_PlantIdApp.MainPage">
 
-    <ScrollView>
-        <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
-            
-            <Image
-                x:Name="ImageSelected"
-                Source="dotnet_bot.png"
-                HeightRequest="185"
-                Aspect="AspectFit"
-                SemanticProperties.Description="dot net bot in a submarine number ten" />
-
-            <Label
-                Text="Plant Identifier (Gemini API)"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1"
-                VerticalOptions="Start"
-                HorizontalOptions="Start"/>
+    <Grid
+        RowDefinitions="Auto, *, Auto"
+        Padding="20">
+        <HorizontalStackLayout
+            Grid.Row="0"
+            Spacing="0"
+            Margin="0,0,0,20"
+            HorizontalOptions="Start">
 
             <VerticalStackLayout
-                x:Name="IdentificationsList"
-                VerticalOptions="Start"
-                HorizontalOptions="Center">
+                Margin="0,0,20,0">
+                <Label
+                    Text="LeafLink"
+                    FontSize="32"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource Primary}"/>
+
+                <Label
+                    Text="Identify Plant by Image (Gemini API)"
+                    FontSize="14"
+                    Opacity="0.7"/>
+
             </VerticalStackLayout>
+
+
+            <HorizontalStackLayout
+                VerticalOptions="Center">
+
+            <CheckBox
+                   IsChecked="False"
+                   CheckedChanged="OnDetailedSwitch"/>
+
+            <Label
+                Margin="0,12,0,0"
+                Text="Detailed results"/>
+
+            </HorizontalStackLayout>
+
+        </HorizontalStackLayout>
+
+        <ScrollView
+            Grid.Row="1">
+            <VerticalStackLayout
+                Spacing="20">
+                
+                <!--Obsolete object, but whatever. It works.-->
+                <Frame
+                    CornerRadius="15"
+                    Padding="0"
+                    IsClippedToBounds="True"
+                    HasShadow="True"
+                    HeightRequest="300"
+                    WidthRequest="400"
+                    HorizontalOptions="Fill">
+
+                    <Grid>
+                        <Image
+                            x:Name="ImageSelected"
+                            Source="dotnet_bot.png."
+                            Aspect="AspectFill"/>
+
+                        <BoxView
+                            BackgroundColor="#40000000"
+                            VerticalOptions="Fill"
+                            HorizontalOptions="Fill"/>
+
+                        <Label
+                            Text="Tap 'Select' to select an image"
+                            TextColor="white"
+                            HorizontalOptions="Center"
+                            VerticalOptions="End"
+                            Margin="10"/>
+                    </Grid>
+                </Frame>
+
+                <!--This is where the identifications will be inserted-->
+                <VerticalStackLayout
+                    x:Name="IdentificationsList"
+                    VerticalOptions="Start"
+                    HorizontalOptions="Center"
+                    Spacing="12" />
+
+                <VerticalStackLayout
+                    x:Name="LoadingView"
+                    IsVisible="False"
+                    Spacing="10">
+
+                    <ActivityIndicator
+                        IsRunning="True"
+                        Color="{StaticResource Primary}"/>
+
+                    <Label
+                        Text="Identifying, please wait..."
+                        HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+            
+        </ScrollView>
+
+        <FlexLayout
+            Grid.Row="2"
+            Direction="Row"
+            JustifyContent="SpaceBetween"
+            Padding="0,20,0,0">
 
             <Button
                 x:Name="SelectImage"
-                Text="SelectImage" 
+                Text="Select Image"
                 Clicked="OnSelectImage"
-                HorizontalOptions="Fill" />
-            
+                FlexLayout.Grow="1"
+                Margin="0,0,5,0"/>
+
             <Button
                 x:Name="Identify"
-                Text="Identify" 
+                Text="Identify Plant"
                 Clicked="OnIdentifyClicked"
-                HorizontalOptions="Fill" />
-        </VerticalStackLayout>
-    </ScrollView>
+                FlexLayout.Grow="1"
+                Margin="5,0,0,0"/>
+
+        </FlexLayout>
+
+
+    </Grid>
 
 </ContentPage>

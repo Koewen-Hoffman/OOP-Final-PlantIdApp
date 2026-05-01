@@ -1,47 +1,79 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Final_PlantIdApp.Views.IdentificationCard"
-             x:Name="this">
-    <VerticalStackLayout>
-        <Border
-            Stroke="#ffffff"
-            StrokeThickness="2"
-            Padding="16"
-            HorizontalOptions="Center"
-            VerticalOptions="Center">
-            <Border.StrokeShape>
-                <RoundRectangle CornerRadius="20" />
-            </Border.StrokeShape>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Final_PlantIdApp.Views.IdentificationCard"
+    x:Name="this">
 
-            <HorizontalStackLayout>
-                <VerticalStackLayout>
-                    <Label
-                        x:Name="PlantName"
-                        Text="{Binding PlantData.CommonName, Source={x:Reference this}}"
-                        Style="{StaticResource SubHeadline}"/>
-                    <Label
-                        x:Name="ScientificName"
-                        Text="{Binding PlantData.ScientificName, Source={x:Reference this}}"/>
-                </VerticalStackLayout>
+    <Border
+        StrokeShape="RoundRectangle 15"
+        StrokeThickness="0"
+        BackgroundColor="{AppThemeBinding Light=White, Dark=#1e1e1e}"
+        Margin="0,5"
+        Padding="20">
 
-                <Rectangle
-                    HeightRequest="1"
-                    WidthRequest="200"/>
+        <Border.Shadow>
+            <Shadow
+                Offset="0,2"
+                Radius="5"
+                Opacity="0.1"
+                Brush="Black"/>
+        </Border.Shadow>
 
-                <StackLayout>
-                    <ProgressBar
-                        x:Name="ConfidenceLevel"
-                        Progress="{Binding PlantData.ConfidencePercent, Converter={StaticResource IntToDoubleConverter}}"/>
-                    <Label
-                        x:Name="ConfidenceText"
-                        Text="{Binding PlantData.ConfidenceLevel, StringFormat='{0}%'}"/>
-                    <Label
-                        x:Name="ShortDescription"
-                        Text="{Binding PlantData.ShortDescription, Source={x:Reference this}}"/>
-                </StackLayout>
+        <Grid
+            ColumnDefinitions="*, Auto"
+            RowDefinitions="Auto, Auto, Auto">
 
-            </HorizontalStackLayout>
-        </Border>
-    </VerticalStackLayout>
+            <!--Names of the plant-->
+            <VerticalStackLayout
+                Grid.Column="0"
+                Grid.Row="0"
+                Spacing="2">
+                <Label
+                    Text="{Binding PlantData.CommonName, Source={x:Reference this}}"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource Primary}"/>
+
+                <Label
+                    Text="{Binding PlantData.ScientificName, Source={x:Reference this}}"
+                    FontSize="14"
+                    FontAttributes="Italic"
+                    Opacity="0.8"/>
+
+            </VerticalStackLayout>
+
+            <!--Confidence levels-->
+            <VerticalStackLayout
+                Grid.Column="1"
+                Grid.Row="0"
+                HorizontalOptions="End"
+                VerticalOptions="Center">
+
+                <Label
+                    Text="{Binding PlantData.ConfidencePercent, Source={x:Reference this}, StringFormat='{0}%'}"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource Primary}"/>
+
+                <ProgressBar
+                    Progress="{Binding PlantData.ConfidencePercent, Source={x:Reference this}, Converter={StaticResource IntToDoubleConverter}}"
+                    WidthRequest="80"
+                    ProgressColor="{StaticResource Primary}"/>
+
+            </VerticalStackLayout>
+
+            <!--Description-->
+                <Label
+                Grid.Row="1"
+                Grid.ColumnSpan="2"
+                Text="{Binding PlantData.ShortDescription, Source={x:Reference this}}"
+                Margin="0,15,0,0"
+                LineBreakMode="WordWrap"
+                FontSize="14"/>
+
+        </Grid>
+        
+    </Border>
+    
 </ContentView>
